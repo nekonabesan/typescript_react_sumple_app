@@ -1,0 +1,28 @@
+services:
+  dev:
+    build:
+      context: ..
+      dockerfile: container/Dockerfile
+    volumes:
+      - ../..:/workspaces/typescript_react_sumple_app:cached
+      - frontend_node_modules:/workspaces/typescript_react_sumple_app/frontend/node_modules
+    working_dir: /workspaces/typescript_react_sumple_app/frontend
+    command: sh -lc 'if [ ! -d node_modules ] || [ -z "$(ls -A node_modules 2>/dev/null)" ]; then npm install; fi; npm run dev -- --host 0.0.0.0 --port 5173'
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_PROXY_TARGET=http://api:8000
+
+  api:
+    build:
+      context: ../../backend
+      dockerfile: container/Dockerfile
+    volumes:
+      - ../..:/workspaces/typescript_react_sumple_app:cached
+    working_dir: /workspaces/typescript_react_sumple_app/backend
+    command: uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+
+volumes:
+  frontend_node_modules:

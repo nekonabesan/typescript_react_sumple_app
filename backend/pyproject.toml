@@ -1,0 +1,16 @@
+[project]
+name = "oecd-backend"
+version = "0.1.0"
+description = "FastAPI backend for OECD Data API proxy"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.115.0",
+  "uvicorn[standard]==0.30.6",
+  "httpx==0.27.2",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==8.3.3",
+  "pytest-asyncio==0.24.0",
+]

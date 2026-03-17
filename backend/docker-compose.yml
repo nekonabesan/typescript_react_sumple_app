@@ -1,0 +1,11 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: container/Dockerfile
+    container_name: oecd-fastapi
+    ports:
+      - "8000:8000"
+    environment:
+      - TZ=Asia/Tokyo
+    restart: unless-stopped
